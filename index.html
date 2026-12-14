@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5fb4f0">
+<meta name="description" content="구름 위 마을길을 달리며 편지를 배달하는 가족 달리기 게임">
+<title>하늘길 배달부</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <button id="btnPause" class="iconbtn" aria-label="잠깐 멈춤" hidden>Ⅱ</button>
+
+  <section id="scrTitle" class="scr">
+    <div class="logo"><span class="l1">하늘길</span><span class="l2">배달부</span></div>
+    <p class="tag">구름 위 마을길을 달려 편지를 배달해요</p>
+    <div class="titlegap"></div>
+    <button id="btnContinue" class="big" hidden><span class="one"><span id="contName"></span> 이어 달리기 ▶</span><small id="contSub"></small></button>
+    <button id="btnStart" class="big">시작</button>
+    <div class="row2">
+      <button id="btnOther" class="link" hidden>다른 사람으로</button>
+      <button id="btnTitleChars" class="link" hidden>캐릭터</button>
+    </div>
+    <div class="corner">
+      <div class="toggles"><button id="tSound" class="mini">소리 켜짐</button><button id="tVib" class="mini">진동 켜짐</button></div>
+      <span class="ver"><span id="offline"></span> <span id="ver"></span></span>
+    </div>
+  </section>
+
+  <section id="scrWho" class="scr dim" hidden>
+    <h2>누가 달릴까요?</h2>
+    <p class="sub">내 이름을 눌러요. 처음이면 빈 칸을 눌러요</p>
+    <div id="slots" class="slots"></div>
+    <p id="whoFull" class="sub small" hidden>칸이 다 찼어요. ✎로 이름을 바꿀 수 있어요(기록은 그대로 남아요)</p>
+    <button id="btnWhoBack" class="link">← 처음으로</button>
+  </section>
+
+  <section id="scrName" class="scr dim" hidden>
+    <h2 id="nameTitle">이름 만들기</h2>
+    <input id="nameInput" maxlength="12" autocomplete="off" placeholder="이름 (6글자까지)">
+    <p id="nameHint" class="sub small" hidden>이름만 바뀌고 기록·동전·캐릭터는 그대로예요</p>
+    <p id="nameErr" class="err" hidden></p>
+    <button id="btnNameOk" class="big">확인</button>
+    <button id="btnNameCancel" class="link">취소</button>
+  </section>
+
+  <section id="scrPause" class="scr dim" hidden>
+    <h2>잠깐 멈춤</h2>
+    <div class="toggles"><button id="tSound2" class="mini">소리 켜짐</button><button id="tVib2" class="mini">진동 켜짐</button></div>
+    <button id="btnResume" class="big">계속 달리기</button>
+    <button id="btnQuit" class="link">그만 달리기</button>
+    <p class="sub small">그만해도 지금까지 모은 동전은 저장돼요</p>
+  </section>
+
+  <section id="scrResult" class="scr dim" hidden>
+    <h2 class="pop" id="resDist">0m 달렸어요!</h2>
+    <p class="sub hl" id="resBest" hidden>새 최고 기록!</p>
+    <p class="coinline"><i class="coin"></i> 동전 <b id="resCoins">+0</b></p>
+    <p class="sub small" id="resQuit" hidden>중간에 그만했어요</p>
+    <p class="sub" id="resTotal"></p>
+    <button id="btnAgain" class="big">다시 달리기 ▶</button>
+    <div class="row2">
+      <button id="btnResChars" class="link">캐릭터 바꾸기</button>
+      <button id="btnResHome" class="link">처음으로</button>
+    </div>
+  </section>
+
+  <section id="scrChars" class="scr dim" hidden>
+    <h2>캐릭터</h2>
+    <p class="sub">가진 동전 <i class="coin"></i><b id="charCoins">0</b></p>
+    <div id="charList" class="cards"></div>
+    <p class="sub small" id="charHint"></p>
+    <button id="btnCharMain" class="big">달리러 가기 ▶</button>
+    <button id="btnCharBack" class="link">← 돌아가기</button>
+  </section>
+
+  <div id="saveFail" class="savefail" hidden><span id="saveMsg">기록을 저장하지 못했어요</span> <button id="btnSaveRetry">다시</button></div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
